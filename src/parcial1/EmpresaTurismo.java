@@ -9,14 +9,13 @@ public class EmpresaTurismo {
         for (Vehiculo v : flota) {
             if (v.esIgual(nuevo)) {
                 duplicado = true;
+                System.out.println("Ya existe un vehiculo con esa patente");
                 break;
             }
         }
         if (!duplicado) {
             flota.add(nuevo);
             System.out.println("Vehiculo agregado con exito");
-        } else {
-            System.out.println("Ya existe un vehiculo con esa patente");
         }
     }
     
@@ -48,7 +47,7 @@ public class EmpresaTurismo {
         }
     }
     
-    //
+    //Muestra el de mayor capacidad
     public void mostrarCapacidadMayor(int valor) {
         boolean alguno = false;
         for (Vehiculo v : flota) {
@@ -66,7 +65,7 @@ public class EmpresaTurismo {
     //Ordenar por año (descendente)
     public void ordenarPorAnio() {
         for (int i = 0; i < flota.size() - 1; i++) {
-            for (int j = 0 + 1; j < flota.size() -i -1; j++) {
+            for (int j = 0; j < flota.size() -i -1; j++) {
                 Vehiculo v1 = flota.get(j);
                 Vehiculo v2 = flota.get(j + 1);
                 if (v1.getAnioFabricacion() < v2.getAnioFabricacion()) {
@@ -81,12 +80,13 @@ public class EmpresaTurismo {
         mostrarVehiculos();
     }
     
+    //Ordenar por capacidad (descendente)
     public void ordenarPorCapacidad() {
         for (int i = 0; i < flota.size() - 1; i++) {
-            for (int j = 0 + 1; j < flota.size() -i -1; j++) {
+            for (int j = 0; j < flota.size() -i -1; j++) {
                 Vehiculo v1 = flota.get(j);
                 Vehiculo v2 = flota.get(j + 1);
-                if (v1.getCapacidadPasajeros()< v2.getCapacidadPasajeros()) {
+                if (v1.getCapacidadPasajeros() < v2.getCapacidadPasajeros()) {
                     Vehiculo aux = v1;
                     flota.remove(j);
                     flota.add(j, v2);

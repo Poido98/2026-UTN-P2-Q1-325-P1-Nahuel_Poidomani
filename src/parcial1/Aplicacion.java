@@ -7,7 +7,7 @@ public class Aplicacion {
         Scanner sc = new Scanner(System.in);
         EmpresaTurismo empresa = new EmpresaTurismo();
         int opcion;
-        
+        //
         while (true) {
             System.out.println("=== MENU DE GESTION DE TRANSPORTE TURISTICO ===");
             System.out.println("1. Agregar vehiculo");
